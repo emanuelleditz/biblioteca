@@ -41,8 +41,8 @@ public class Emprestimo {
 
     public void atualizar(Livro novoLivro, Usuario usuario, LocalDate dataPrevistaDevolucao) {
         if (!livro.getId().equals(novoLivro.getId())) {
-            novoLivro.marcarComoEmprestado(); // o livro novo sai da estante
-            livro.marcarComoDisponivel();     // o antigo volta
+            novoLivro.marcarComoEmprestado();
+            livro.marcarComoDisponivel();
             this.livro = novoLivro;
         }
         this.usuario = usuario;

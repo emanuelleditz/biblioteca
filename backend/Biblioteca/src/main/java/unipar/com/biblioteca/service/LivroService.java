@@ -26,7 +26,6 @@ public class LivroService {
         this.emprestimos = emprestimos;
     }
 
-    // GET /livros?titulo=...&ano=...  (os dois filtros são opcionais)
     public List<LivroResponse> listar(String titulo, Integer ano) {
         var filtro = titulo == null ? "" : titulo.trim();
         return livros.findByTituloContainingIgnoreCase(filtro).stream()

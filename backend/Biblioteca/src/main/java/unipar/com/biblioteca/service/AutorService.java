@@ -23,7 +23,6 @@ public class AutorService {
         this.livros = livros;
     }
 
-    // GET /autores?nome=...  (sem filtro, lista todos)
     public List<AutorResponse> listar(String nome) {
         var filtro = nome == null ? "" : nome.trim();
         return autores.findByNomeContainingIgnoreCase(filtro).stream()
@@ -35,9 +34,8 @@ public class AutorService {
         return AutorResponse.de(obter(id));
     }
 
-    // GET /autores/{id}/livros  (consulta no path exigida pelo trabalho)
     public List<LivroResponse> listarLivros(Long id) {
-        obter(id); // 404 se o autor não existir
+        obter(id);
         return livros.findByAutorId(id).stream()
                 .map(LivroResponse::de)
                 .toList();

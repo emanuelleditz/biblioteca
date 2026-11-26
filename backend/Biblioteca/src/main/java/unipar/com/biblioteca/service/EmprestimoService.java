@@ -30,7 +30,6 @@ public class EmprestimoService {
         this.usuarios = usuarios;
     }
 
-    // GET /emprestimos?usuarioId=...&abertos=true  (os dois filtros são opcionais)
     public List<EmprestimoResponse> listar(Long usuarioId, Boolean abertos) {
         var lista = usuarioId == null ? emprestimos.findAll() : emprestimos.findByUsuarioId(usuarioId);
         return lista.stream()
@@ -43,7 +42,6 @@ public class EmprestimoService {
         return EmprestimoResponse.de(obter(id));
     }
 
-    // @Transactional: as mudanças no livro (disponível ou não) são salvas junto com o empréstimo
     @Transactional
     public EmprestimoResponse criar(EmprestimoRequest request) {
         validar(request);
@@ -82,12 +80,11 @@ public class EmprestimoService {
     public void excluir(Long id) {
         var emprestimo = obter(id);
         if (!emprestimo.isEntregue()) {
-            emprestimo.getLivro().marcarComoDisponivel(); // o livro volta para a estante
+            emprestimo.getLivro().marcarComoDisponivel();
         }
         emprestimos.delete(emprestimo);
     }
 
-    // POST /emprestimos/{id}/entrega
     @Transactional
     public EmprestimoResponse entregar(Long id) {
         var emprestimo = obter(id);
