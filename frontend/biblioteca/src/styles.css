@@ -1,0 +1,280 @@
+/* Fonte pensada para leitura fácil (sem internet, cai na fonte do sistema) */
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+
+/* ---------- Cores e medidas (mude aqui para trocar o visual inteiro) ---------- */
+:root {
+  --verde: #1e5b47;        /* cor principal: verde de encadernação */
+  --verde-escuro: #164536;
+  --latao: #c9a227;        /* detalhe: menu ativo e foco do teclado */
+  --tinta: #1c2b36;        /* texto */
+  --texto-suave: #5b6b66;
+  --papel: #f4f6f5;        /* fundo da página */
+  --superficie: #ffffff;   /* fundo de tabelas, cartões e popup */
+  --borda: #dce3df;
+  --linha: #edf1ef;
+  --perigo: #a12a1f;
+  --raio: 10px;
+  --fonte: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel);
+}
+
+main { max-width: 440px; margin: 0 auto; padding: 32px 20px 64px; }
+main.largo { max-width: 1040px; }
+main.login-container { max-width: none; }
+main.largo > h1 { margin-bottom: 20px; }
+main > a:first-child { display: inline-block; margin-bottom: 12px; }
+
+h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+h2 { font-size: 1.2rem; margin: 0 0 4px; }
+
+a { color: var(--verde); font-weight: 700; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible { outline: 3px solid var(--latao); outline-offset: 2px; }
+
+code { background: var(--linha); padding: 2px 6px; border-radius: 4px; }
+
+/* ---------- Formulários ---------- */
+label { display: block; font-size: 0.9rem; font-weight: 700; margin: 16px 0 6px; }
+
+input, select {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  padding: 9px 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(30, 91, 71, 0.15);
+}
+
+input[type='checkbox'] { width: 16px; height: 16px; padding: 0; accent-color: var(--verde); }
+
+/* ---------- Botões ---------- */
+button, a.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  background: var(--verde);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover:not(:disabled), a.botao:hover { background: var(--verde-escuro); border-color: var(--verde-escuro); text-decoration: none; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+button.secundario { background: var(--superficie); color: var(--tinta); border-color: var(--borda); }
+button.secundario:hover:not(:disabled) { background: var(--papel); border-color: #c5cfca; }
+
+button.perigo { background: var(--superficie); color: var(--perigo); border-color: #efc9c4; }
+button.perigo:hover:not(:disabled) { background: #fbeceb; border-color: var(--perigo); }
+
+/* ---------- Menu ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 24px;
+  background: var(--verde);
+}
+
+/* Marca: duas "lombadas" de livro feitas só com CSS */
+nav .marca { display: flex; align-items: center; gap: 10px; margin-right: 20px; color: #fff; font-weight: 700; font-size: 1.05rem; }
+nav .marca::before {
+  content: '';
+  width: 8px;
+  height: 22px;
+  margin-right: 11px;
+  border-radius: 2px;
+  background: var(--latao);
+  box-shadow: 11px 0 0 rgba(255, 255, 255, 0.55);
+}
+
+nav a {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+nav a:hover { color: #fff; text-decoration: none; }
+nav a.ativo { color: #fff; font-weight: 700; border-bottom-color: var(--latao); }
+
+nav button { margin-left: auto; padding: 6px 14px; background: transparent; border-color: rgba(255, 255, 255, 0.4); }
+nav button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+
+/* ---------- Topo da página e filtros ---------- */
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.filtros input, .filtros select { width: auto; flex: 1; min-width: 180px; }
+.filtros input.curto { flex: 0 0 110px; min-width: 0; }
+.filtros .checkbox { display: flex; align-items: center; gap: 8px; margin: 0 4px; font-weight: 400; white-space: nowrap; }
+.filtros .checkbox input { flex: none; min-width: 0; width: 16px; }
+
+/* ---------- Tabelas ---------- */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+th {
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+  padding: 12px 16px;
+  background: #f9fbfa;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+
+td { padding: 12px 16px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: #fafcfb; }
+
+/* Coluna de ações: continua sendo célula de tabela (é isso que alinha as linhas) */
+th:last-child { text-align: right; }
+td.acoes { display: table-cell; margin: 0; text-align: right; white-space: nowrap; }
+td.acoes > * { vertical-align: middle; }
+td.acoes > * + * { margin-left: 6px; }
+td.acoes button { padding: 6px 12px; font-size: 0.85rem; }
+
+/* ---------- Badges de situação ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.badge-disponivel, .badge-entregue { background: #e3f1ea; color: #1e6b4c; }
+.badge-emprestado { background: #fbf0db; color: #8a5a0b; }
+.badge-aberto { background: #e4eef8; color: #1f4e79; }
+.badge-atrasado { background: #fbe6e4; color: #a12a1f; }
+
+.sub { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--texto-suave); white-space: nowrap; }
+
+/* ---------- Mensagens ---------- */
+.info { color: var(--texto-suave); }
+
+.erro {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fbe6e4;
+  border: 1px solid #efc9c4;
+  color: var(--perigo);
+}
+
+/* Aviso de sucesso: aparece no canto e some sozinho (AvisoService) */
+.aviso { position: fixed; right: 24px; bottom: 24px; z-index: 40; max-width: 380px; animation: aviso-entra 0.25s ease-out; }
+.sucesso {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--raio);
+  background: var(--tinta);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(28, 43, 54, 0.25);
+}
+.sucesso::before { content: '✓'; margin-right: 8px; color: var(--latao); font-weight: 700; }
+
+/* ---------- Ações em linha (detalhe e popup) ---------- */
+.acoes { display: flex; align-items: center; gap: 8px; margin-top: 24px; }
+
+/* ---------- Cartão de detalhe ---------- */
+.cartao { margin-top: 4px; padding: 24px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); }
+.cartao h1 { margin-bottom: 16px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; }
+dt { color: var(--texto-suave); }
+dd { margin: 0; font-weight: 700; }
+
+/* ---------- Popup ---------- */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(28, 43, 54, 0.55);
+  animation: fundo-entra 0.15s ease-out;
+}
+
+.modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--superficie);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(28, 43, 54, 0.3);
+  animation: modal-entra 0.2s ease-out;
+}
+.modal .erro { margin: 16px 0 0; }
+.modal .acoes { flex-direction: row-reverse; justify-content: flex-start; } /* Salvar à direita */
+
+/* ---------- Animações (só respondem a ações do usuário) ---------- */
+@keyframes fundo-entra { from { opacity: 0; } }
+@keyframes modal-entra { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 720px) {
+  nav { padding: 0 12px; overflow-x: auto; }
+  nav .marca { margin-right: 4px; }
+  main { padding: 24px 16px 48px; }
+  .topo { flex-wrap: wrap; }
+  table { display: block; overflow-x: auto; }
+  th, td { white-space: nowrap; }
+  .aviso { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+}

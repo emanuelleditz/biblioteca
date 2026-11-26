@@ -1,0 +1,36 @@
+<main class="login-container">
+  <form class="login-card" (ngSubmit)="entrar()">
+    <h1>Biblioteca</h1>
+    <p class="subtitulo">Entre com sua conta</p>
+
+    <label for="usuario">Usuário</label>
+    <input
+      id="usuario"
+      name="usuario"
+      type="text"
+      autocomplete="username"
+      [(ngModel)]="usuario"
+      [disabled]="carregando()"
+      required
+    />
+
+    <label for="senha">Senha</label>
+    <input
+      id="senha"
+      name="senha"
+      type="password"
+      autocomplete="current-password"
+      [(ngModel)]="senha"
+      [disabled]="carregando()"
+      required
+    />
+
+    @if (erro()) {
+      <p class="erro">{{ erro() }}</p>
+    }
+
+    <button type="submit" [disabled]="carregando()">
+      {{ carregando() ? 'Entrando...' : 'Entrar' }}
+    </button>
+  </form>
+</main>

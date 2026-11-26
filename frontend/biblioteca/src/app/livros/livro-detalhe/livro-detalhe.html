@@ -1,0 +1,28 @@
+<main class="largo">
+  <a routerLink="/livros">← Voltar para a lista</a>
+
+  @if (carregando()) {
+    <p class="info">Carregando livro…</p>
+  } @else if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  } @else if (livro()) {
+    @let l = livro()!;
+    <section class="cartao">
+      <h1>{{ l.titulo }}</h1>
+      <dl>
+        <dt>Código</dt><dd>{{ l.id }}</dd>
+        <dt>Ano de publicação</dt><dd>{{ l.anoPublicacao ?? '—' }}</dd>
+        <dt>Autor</dt>
+        <dd><a [routerLink]="['/autores', l.autorId, 'livros']">{{ l.autorNome }}</a></dd>
+        <dt>Situação</dt>
+<dd>
+  @if (l.disponivel) {
+    <span class="badge badge-disponivel">Disponível</span>
+  } @else {
+    <span class="badge badge-emprestado">Emprestado</span>
+  }
+</dd>
+      </dl>
+    </section>
+  }
+</main>

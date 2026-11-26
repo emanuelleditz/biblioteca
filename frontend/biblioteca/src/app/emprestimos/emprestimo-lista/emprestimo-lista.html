@@ -1,0 +1,112 @@
+<main class="largo">
+  <div class="topo">
+    <h1>Empréstimos</h1>
+    <button type="button" (click)="abrirNovo()">+ Novo empréstimo</button>
+  </div>
+
+  <!-- Filtros: GET /emprestimos?usuarioId=...&abertos=true -->
+  <form class="filtros" (ngSubmit)="carregar()">
+    <select name="filtroUsuarioId" [(ngModel)]="filtroUsuarioId">
+      <option [ngValue]="null">Todos os usuários</option>
+      @for (u of usuarios(); track u.id) {
+        <option [ngValue]="u.id">{{ u.nome }}</option>
+      }
+    </select>
+    <label class="checkbox">
+      <input type="checkbox" name="soAbertos" [(ngModel)]="soAbertos" />
+      Só em aberto
+    </label>
+    <button type="submit">Filtrar</button>
+    <button type="button" class="secundario" (click)="limparFiltros()">Limpar</button>
+  </form>
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  @if (carregando()) {
+    <p class="info">Carregando empréstimos…</p>
+  } @else if (emprestimos().length === 0) {
+    <p class="info">Nenhum empréstimo encontrado.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Usuário</th>
+          <th>Emprestado em</th>
+          <th>Devolver até</th>
+          <th>Situação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of emprestimos(); track e.id) {
+          <tr>
+            <td>{{ e.livroTitulo }}</td>
+            <td>{{ e.usuarioNome }}</td>
+            <td>{{ formatar(e.dataEmprestimo) }}</td>
+            <td>{{ formatar(e.dataPrevistaDevolucao) }}</td>
+            <td>
+              @if (e.dataDevolucao) {
+    <span class="badge badge-entregue">Entregue</span>
+    <span class="sub">em {{ formatar(e.dataDevolucao) }}</span>
+  } @else if (atrasado(e)) {
+    <span class="badge badge-atrasado">Atrasado</span>
+  } @else {
+    <span class="badge badge-aberto">Em aberto</span>
+  }
+</td>
+            <td class="acoes">
+              <!-- Só empréstimo em aberto pode ser entregue ou editado -->
+              @if (!e.dataDevolucao) {
+                <button type="button" (click)="confirmarEntrega(e)">Confirmar entrega</button>
+                <button type="button" class="secundario" (click)="abrirEdicao(e)">Editar</button>
+              }
+              <button type="button" class="perigo" (click)="excluir(e)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <!-- Popup de cadastro / edição -->
+  @if (modalAberto()) {
+    <div class="modal-fundo">
+      <form class="modal" (ngSubmit)="salvar()">
+        <h2>{{ editandoId() ? 'Editar empréstimo' : 'Novo empréstimo' }}</h2>
+
+        <label for="livro">Livro *</label>
+        <select id="livro" name="livroId" [(ngModel)]="livroId">
+          <option [ngValue]="null">Selecione o livro…</option>
+          @for (l of livrosParaEscolher(); track l.id) {
+            <option [ngValue]="l.id">{{ l.titulo }}</option>
+          }
+        </select>
+
+        <label for="usuario">Usuário *</label>
+        <select id="usuario" name="usuarioId" [(ngModel)]="usuarioId">
+          <option [ngValue]="null">Selecione o usuário…</option>
+          @for (u of usuarios(); track u.id) {
+            <option [ngValue]="u.id">{{ u.nome }}</option>
+          }
+        </select>
+
+        <label for="data">Devolver até *</label>
+        <input id="data" name="dataPrevista" type="date" [(ngModel)]="dataPrevista" />
+
+        @if (erroModal()) {
+          <p class="erro">{{ erroModal() }}</p>
+        }
+
+        <div class="acoes">
+          <button type="submit" [disabled]="salvando()">
+            {{ salvando() ? 'Salvando…' : 'Salvar' }}
+          </button>
+          <button type="button" class="secundario" (click)="fecharModal()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  }
+</main>
